@@ -41,3 +41,7 @@ the following functions are defined in `AppRepository`
 *  **`getUserDataOnce`**  this function takes an argument of `Inline-function` as a callback with a parameter of `UserModel` which will provide the `UserModel` just once it will not invoke the call back on user data update in `Firestore` 
 
 * **`saveUserInFireStore`** this function takes two arguments one is `UserModel` to save in `FireStore` and another one is  an Interface of `CallBackFireStore`  to invoke success or failure 
+
+* **`getReceivable`**  this function takes an argument of `Inline-function` as a callback with a parameter of `String` which will invoke  `TotalRecivables` in String form with a real-time update the callback will be invoked whenever any value of Unpaid Revenue transactions updated in `Firestore`  
+
+* **`getPayables`**  this function takes an argument of `Inline-function` as a callback with a parameter of `String` which will invoke  `TotalPayables` in String form with a real-time update the callback will be invoked whenever any value of Unpaid Expense transactions updated in `Firestore` 
