@@ -74,5 +74,8 @@ the following functions are defined in `AppRepository`
 
 * **`updateUserPromo`**  this function is responsible to give a free trial to the user based on the promo code it takes 2 arguments one is `PromoModel` and another one is `CallBackFireStore`  to invoke `success` or `failure` with an `exception`
 
+* **`giveUserFreeTrail`**  this function is responsible to give a free trial to the user based on the `BetaUser` model it takes 2 arguments one is `BetaUser` and another one is `CallBackFireStore`  to invoke `success` or `failure` with an `exception`
+
+
 * **`getMaintenance`** this function takes an argument of `Inline-function` as a callback with a parameter of `Boolean` this function is used to know if the system is under maintenance or not if the system is under maintenance  then has to prevent the user to navigate to the main screen 
 
