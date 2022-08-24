@@ -13,7 +13,7 @@ in the `ViewModel` class  we just get the data that we need in the UI, In the `R
  `Hilt`  is also part of the Pattern in which we define all the singleton variables and functions of the application eg `FireStore`, `FirebaseStorage`, `FirebaseAuth`, and `Retrofit`   declarations
 
 
-#Classes 
+# Classes 
 
 Base classes concepts are used in this application for code reusability in `Activities` or `Fragments` all `Activities` s inherit from `BaseActivity` and `Fragments` from `BaseFragment` and further more if some functions are common in 3 or 4 Fragments a separate Base class is created for those fragments i.e  `BaseTransaction`  for `AddIncome` , `AddExpense` and `AddWithdrawal`   
  
