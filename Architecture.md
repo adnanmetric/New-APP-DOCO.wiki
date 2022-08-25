@@ -38,4 +38,26 @@ an array of ids are defined in this activity `fullScreens` which contains ids of
 
 `PurchasesUpdatedListener` is implemented to check the status of user plane type from google playstore 
 
-getAllData called using MainviewModel  and in observe of the data call settAllData of formulas view model to calculate  all teh formulas of dashboard screen 
+`getAllData` called using `MainviewModel`  and in observe of the data call `settAllData` of formulas view model to calculate  all the formulas of the dashboard screen 
+
+`FCM` topic also subscribe in `MainActivity`
+
+ `checkUserSubscriptionAvailableTime` function defined in `MainActivity` the purpose of this function is to check if a user is in a free trial or beta user and its time is over so put the user in free `Plane type` 
+
+`giveFreeTrailToUser`  from `mainviewModel` gives a free trial of 14 days if the user didn't use any free trial before 
+
+the navigation graph of this activity is `main_navigation` and the starting fragment of the navigation is `mainScreenFragment`
+
+## Fragments 
+
+ All the screens and use-cases are defined inside Fragments using `Navigation-Component`  
+
+### BaseFragment 
+
+`MixpanelAPI`  injected in `BaseFragment` to post mixpanel event from every child fragment 
+
+`FirebaseUser` is initialized  in this fragment to access from every child fragment 
+
+`sendMixPanelEvents` is a function in `BaseFragment` to send events from every child fragment it takes two arguments  one is the event name and the other one is Inline-CallBack which Return `JSONObject` and it consists of 1 parameter of `JSONObject` it is used for  additional data to add in the event from child fragment 
+
+`addAppFlyerEvent` is a function in `BaseFragment` to send `Firebase` & `AppFlyer` events both are defined in this function because the behavior of both events is the same. It takes an argument of the event name. 
