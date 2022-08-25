@@ -60,4 +60,32 @@ the navigation graph of this activity is `main_navigation` and the starting frag
 
 `sendMixPanelEvents` is a function in `BaseFragment` to send events from every child fragment it takes two arguments  one is the event name and the other one is Inline-CallBack which Return `JSONObject` and it consists of 1 parameter of `JSONObject` it is used for  additional data to add in the event from child fragment 
 
-`addAppFlyerEvent` is a function in `BaseFragment` to send `Firebase` & `AppFlyer` events both are defined in this function because the behavior of both events is the same. It takes an argument of the event name. 
+`addAppFlyerEvent` is a function in `BaseFragment` to send `Firebase` & `AppFlyer` events both are defined in this function because the behavior of both events is the same. It takes an argument of the event name.
+
+### CredentialsBase
+
+All the common things of credentials screens  are defined  in this abstract class of Fragment 
+
+`CredentialsActivityViewModel` initialized here 
+
+`gotoSetupScreen` abstracted here
+
+`gotoMainScreen` function is defined here and the `maintenance` check is inside this function
+ 
+
+### BaseFragmentMain 
+
+All the common things of main screen screens  are defined  in this abstract class of Fragment 
+
+
+`FormulasViewModel` & `FormulasViewModel` initialized   here with `activityviewmodel`  to share between fragments 
+
+an instance of `MainActivity` is initialized in `onAttached` here to access everywhere in the child fragments 
+
+`updateTransaction` is defined here to easily access every fragment like `viewall`, `reports`, `payables` etc.
+
+`setSwipeHelper` is used for the delete button under the `recycler view` node and it is defined here to easily  accusable from every  fragment having TRANSACTIONS recycler view it takes two arguments one is an instance of `recyclerview` and a callback with the return of string value which will be the key of the transaction and it has a parameter of Int which will be the position of `recyclerview` 
+
+`generateReport` this faction will generate all the reports of growing users it takes three arguments list of  `ReportModel` name of the report and a nullable file if have an image 
+
+`sendEmail` this faction is responsible for the email of growing users it takes three arguments the `PDF` file and the `image`  if not null file and a list  of `ReportModel` for massage body.
