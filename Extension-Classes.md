@@ -59,4 +59,5 @@ This method is used to send a notification to the user after an image has been d
 
 * `fileName of type String`, which represents the name of the downloaded image.
 * `chooser of type Intent`, which represents the intent to be used when the user taps on the notification.<br/><br/>
+
 The method creates a `PendingIntent` using the chooser intent and sets it as the content intent of the notification. It also sets the title, text and icon of the notification. It also checks the android version and sets the notification icon and color accordingly. It also creates a notification channel if the android version is Oreo or above. It also saves the notification in the `viewModel`.
