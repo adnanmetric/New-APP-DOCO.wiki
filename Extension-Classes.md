@@ -25,3 +25,16 @@ This is a function that extends the `BaseFragmentMain` class and takes two param
 Then the function checks if `imgUri` is not null, if it is not it assigns the value of `imgUri` to uri else it assigns the value of imgUrl to uri. Then it uses the Picasso library to load the image from the url or uri into the ImageView and set some placeholder and error image.
 
 The function then shows the dialog by calling dialog.show(). It is used to display an image in a dialog box, and it can take either a URL or a Uri as an input. The image is loaded using the Picasso library, which handles loading and caching the image for efficient memory usage.
+
+#### setUpFilterDialog
+
+This method sets up a filter dialog using a `BottomSheetDialog`. The layout for the dialog is inflated using R.layout.dialog_filter and the dialog is given a transparent background. The dialog is also set to be non-cancelable, so it cannot be dismissed by clicking outside of it.
+
+It sets up a dropdown list for transaction type, and depending on the user's plan type, it will show different options in the list. If the user's plan type is 'Free', it will show a limited set of options, otherwise it will show all options.
+It also sets up a listener for when the user selects a date range and sets the `filteredDate` variable accordingly.
+sets up a listener for `expenseTypeInput` and when a certain transaction type is selected it will show or hide `expenseTypeInput`.
+It also sets up an adapter for the `etTransactionType`, `etSelectDate`, and `expenseTypeInput` dropdown list.
+
+This method should be called to set up the filter dialog and its associated elements in the fragment.
+
+
