@@ -66,3 +66,17 @@ The method creates a `PendingIntent` using the chooser intent and sets it as the
 #### dismissKeyboard
 
 This method is used to dismiss the keyboard. It gets an instance of the `InputMethodManager` and gets the window token of the current focus. If the window token is not null, it uses the `InputMethodManager` instance to hide the keyboard.
+
+#### generateNotificationFreeTrial
+
+This method is used to generate a notification for free trial. it takes in three parameters:
+
+* `title of type String`, which represents the title of the notification.
+* `message of type String`, which represents the message of the notification.
+* `key of type String`, which is an optional parameter, it is not used in the method. <br/>
+
+The method creates a `PendingIntent` using the `NavDeepLinkBuilder` class, which takes the context, the target activity, the navigation graph and the destination as parameters. It then sets the title, text, and icon of the notification. It also sets the notification color and priority. It also creates a notification channel if the android version is Oreo or above.
+
+#### showSuccessAnim
+
+This method is used to show a success animation. it takes no parameters. It uses the `visible()` method to make the view (`lottiAnimation`) visible, and the `playAnimation()` method to start the animation. It is important to note that this method is intended to be used in `MainActivity` because it refers to a binding variable binding which is only available in `MainActivity`.
