@@ -6,10 +6,10 @@ functions: `isNetworkAvailable()`, `transactionsAdapterCallBac()`, `showDialog()
 `openBrowser()`, `openWhatsApp()`, `sendImageDownloadedNotification()`, `dismissKeyboard()`, `generateNotificationFreeTrial()`, `showSuccessAnim()`, and 
 `addLottie()`. 
 
-#### isNetworkAvailable()
+#### isNetworkAvailable
 `isNetworkAvailable()` is a function that extends the Context class and is used to check if the device has an active internet connection. It does this by getting the system service for connectivity and checking the `activeNetworkInfo` property. If it is not null and is connected, it returns true, otherwise it returns false.
 
-#### transactionsAdapterCallBac()
+#### transactionsAdapterCallBac
 
 `transactionsAdapterCallBac()` is a function that extends the `BaseFragmentMain` class and takes an optional parameter `callBack` of type `((dataModel: DataModel, key: String) -> Unit)`. It returns an object of type `CallBackItemViewAllData`, which is an interface that contains three methods:
 
