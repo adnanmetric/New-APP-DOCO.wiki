@@ -37,4 +37,26 @@ It also sets up an adapter for the `etTransactionType`, `etSelectDate`, and `exp
 
 This method should be called to set up the filter dialog and its associated elements in the fragment.
 
+#### startNewActivityFinish
 
+This method is used to start a new activity and finish the current activity. It takes in one parameter, a class , which represents the class of the new activity to be started. The method creates a new intent with the current activity as the context and the class of the new activity passed in as the target. It then starts the new activity using this intent and finishes the current activity.
+
+#### startNewActivity
+
+This method creates a new intent with the current activity as the context and the class of the new activity passed in as the target. It then starts the new activity using this intent.
+
+#### openBrowser
+
+his method is used to open a website in the device's default browser. It takes in one parameter, a `url` of type `String`, which represents the URL of the website to be opened. The method creates a new intent with action set to `Intent.ACTION_VIEW` and the `url` passed in as the data. It then starts the activity using this intent, which opens the website in the device's default browser
+
+#### openWhatsApp
+
+This method is used to open WhatsApp and start a chat with a specific number. It takes in one parameter, a number of type String, which represents the phone number to start a chat with. The method creates a URL with the phone number passed in, then creates a new intent with action set to `Intent.ACTION_VIEW` and the URL as the data. It then starts the activity using this intent, which opens WhatsApp and starts a chat with the specified number. The method also handle any exception that might occur while opening WhatsApp.
+
+#### sendImageDownloadedNotification
+
+This method is used to send a notification to the user after an image has been downloaded. It takes in two parameters:<br/>
+
+* `fileName of type String`, which represents the name of the downloaded image.
+* `chooser of type Intent`, which represents the intent to be used when the user taps on the notification.<br/><br/>
+The method creates a `PendingIntent` using the chooser intent and sets it as the content intent of the notification. It also sets the title, text and icon of the notification. It also checks the android version and sets the notification icon and color accordingly. It also creates a notification channel if the android version is Oreo or above. It also saves the notification in the `viewModel`.
