@@ -80,3 +80,9 @@ The method creates a `PendingIntent` using the `NavDeepLinkBuilder` class, which
 #### showSuccessAnim
 
 This method is used to show a success animation. it takes no parameters. It uses the `visible()` method to make the view (`lottiAnimation`) visible, and the `playAnimation()` method to start the animation. It is important to note that this method is intended to be used in `MainActivity` because it refers to a binding variable binding which is only available in `MainActivity`.
+
+
+#### addLottie
+
+This method is used to add an animator listener to a Lottie animation view. The method attaches an anonymous class implementing the `Animator.AnimatorListener` interface, to the Lottie animation view. The listener overrides the `onAnimationEnd` method and sets the animation view to be invisible and paused when the animation ends.
+It's important to note that this method assumes that the view `lottiAnimation` is a `LottieAnimationView` and that the binding variable is a variable used to bind the layout of the `MainActivity`.
