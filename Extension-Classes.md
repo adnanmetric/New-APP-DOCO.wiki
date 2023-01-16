@@ -107,7 +107,7 @@ This function is for `MaterialButton`: This function sets an `onClickListener` o
 
 This method is for `EditText`: This function adds a `TextWatcher` to the `EditText` and calls the given function with the text of the view as the parameter whenever the text changes. It can be used as an infix function.
 
-#### onTextChange for EditText
+#### onTextChange 
 
 This method is for `TextView`: This function adds a `TextWatcher` to the `TextView` and calls the given function with the text of the view as the parameter whenever the text changes.
 
