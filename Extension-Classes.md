@@ -18,3 +18,10 @@ functions: `isNetworkAvailable()`, `transactionsAdapterCallBac()`, `showDialog()
 `onNodeClick(dataModel: DataModel, key: String)`: This method takes in a `dataModel` and key and navigates to different fragments based on the type of `dataModel`.<br/>
 
 The `transactionsAdapterCallBac()` function is used to handle callbacks from an adapter used to display transactions in the app. Depending on the type of transaction, it navigates to different fragments and passes along the appropriate data in a bundle. If a callback is provided as a parameter, it is invoked with the `dataModel` and key as arguments.
+
+#### showDialog
+This is a function that extends the `BaseFragmentMain` class and takes two parameters: `imgUrl` and `imgUri`. The function creates a Dialog object and sets its layout to `custom_layout` which is defined in the layout folder. 
+
+Then the function checks if `imgUri` is not null, if it is not it assigns the value of `imgUri` to uri else it assigns the value of imgUrl to uri. Then it uses the Picasso library to load the image from the url or uri into the ImageView and set some placeholder and error image.
+
+The function then shows the dialog by calling dialog.show(). It is used to display an image in a dialog box, and it can take either a URL or a Uri as an input. The image is loaded using the Picasso library, which handles loading and caching the image for efficient memory usage.
