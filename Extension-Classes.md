@@ -86,3 +86,19 @@ This method is used to show a success animation. it takes no parameters. It uses
 
 This method is used to add an animator listener to a Lottie animation view. The method attaches an anonymous class implementing the `Animator.AnimatorListener` interface, to the Lottie animation view. The listener overrides the `onAnimationEnd` method and sets the animation view to be invisible and paused when the animation ends.
 It's important to note that this method assumes that the view `lottiAnimation` is a `LottieAnimationView` and that the binding variable is a variable used to bind the layout of the `MainActivity`.
+
+## Extension 
+
+This is a collection of extension functions for various classes such as `Toolbar`, `TextInputEditText`, `MaterialButton`, `EditText`, and `TextInputLayout`. These functions add additional functionality to the classes they extend.
+
+#### setTitle1
+
+This function is for `Toolbar`, This function sets the title of the Toolbar with the given label and textView. It also takes in arguments bundle, it uses data pattern with the args to build a valid URI, if the argument is not found the function will return
+
+#### onTextChange
+
+This function is for `TextInputEditText`: This function adds a `TextWatcher` to the `TextInputEditText` and calls the given function with the text of the view as the parameter whenever the text changes.
+
+#### showDatePicker
+
+This function is for `MaterialButton`: This function sets an `onClickListener` on the `MaterialButton` and it opens a `MaterialDatePicker` when clicked.
