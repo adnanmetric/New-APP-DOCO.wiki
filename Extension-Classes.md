@@ -115,3 +115,12 @@ This method is for `TextView`: This function adds a `TextWatcher` to the `TextVi
 
 This function adds a `TextWatcher` to the `EditText` and calls the given function with the Editable of the view as the parameter after text changes.
 
+#### setErrorr
+
+his function sets the error message on the `TextInputLayout` only if the text inside the `EditText` is empty and it returns true if the text is empty otherwise it returns false.
+
+#### constraintsBuilder
+
+`constraintsBuilder` is a variable that creates the calendar constraints for the `MaterialDatePicker` and it sets the constraints to only allow dates going backwards from the current date.
+
+This code is a part of an Android application, which you mentioned as "Metric" an accounting app. These functions might be used to add functionality to the views in the app, specifically for managing and viewing expenses, incomes, withdraws and deposits.
