@@ -134,7 +134,7 @@ It is used to generate a PDF report for "Metric" app.
 
 `usnessName` which takes the business name of the user, replaces spaces with underscores, and converts it to uppercase. If the user's business name is not found, it defaults to "Metric_app_null".
 
-#### pdfForGrowing
+#### pdfForGrowing for AddRevenueFragment
 
 The `pdfForGrowing` function extends `AddRevenueFragment` it starts by accessing the `revenueViewModel` object and applies the following logic:
 
@@ -146,3 +146,39 @@ The `pdfForGrowing` function extends `AddRevenueFragment` it starts by accessing
 
 This function generates a PDF report for revenue in the "Metric" app, which includes various information about the income report and expense related information. The function is called on `AddRevenueFragment` class and it takes the help of `revenueViewModel` and `incomeDataModel` to get the data and also it takes image as a parameter which is optional.
 
+#### pdfForGrowing for AddExpenseFragment
+
+This function is used to generate PDF reports for expenses it extends the `AddExpenseFragment`, The `pdfForGrowing` function for the `AddExpenseFragment` class starts by creating a variable `dateTimeStr` which stores the date of the expense in string format. A variable `businessReportId` is created which is a combination of the business name and the string "IN_" and the date of the expense. It takes an image file if provided and generates a report with the given name and image.
+
+#### pdfForGrowing for AddWDDepositFragment
+
+This function for the `AddWDDepositFragment` class starts by creating a variable `dateTimeStr` which stores the date of the deposit in string format. A variable `businessReportId` is created which is a combination of the business name and the string "IN_" and the date of the deposit. It takes an image file if provided and generates a report with the given name and image.
+
+
+In summary, these functions generate PDF reports for expenses, revenues, and deposits in the "Metric" app, which includes information such as the expense/revenue/deposit ID, the business report ID, the date of the expense/revenue/deposit, the amount, the type of expense/revenue/deposit, whether the amount has been paid, the time it was created, and the purpose of the expense/revenue/deposit. The function is called on `AddExpenseFragment`, `AddRevenueFragment`, and `AddWDDepositFragment` classes and it takes the help of `expenseViewModel`, `revenueViewModel`, `wdViewModel` to get the data and also it takes image as a parameter which is optional.
+
+
+#### sendEmailWithPdf
+
+An extension function for the `BaseFragmentMain` class, which is used to send an email with a PDF attachment in the "Metric" app. The function takes two parameters, a `dataModel` object, and a string `str`.
+
+The function first checks if the user's plan type is "growing" by checking the value of `planType` against the constant `Constants.PLAN_TYPE_GROWING`. If the user's plan type is "growing", the function proceeds to check the value of `dataModel.type`. Depending on the value of `dataModel.type`, the function calls one of the following functions:
+
+* If `dataModel.type` is `Constants.WITHDRAWAL_COLLECTION`, the function calls `deleteWithdrawal` and passes in the `dataModel` object and the string str + "_WD_".
+* If `dataModel.type` is `Constants.EXPENSE_COLLECTION`, the function calls `deleteExpense` and passes in the `dataModel` object and the string str + "_exp".
+* If `dataModel.type` is `Constants.REVENUE_COLLECTION`, the function calls `deleteRevenue` and passes in the `dataModel` object and the string str + "_exp".
+
+#### deleteWithdrawal
+
+This method is used to generate a pdf report of a withdrawal and delete it. It takes in two parameters, the D`ataModel` object which contains the withdrawal data and the `str` which is a string that is used to name the report. The method creates a list of `ReportModel` objects and populates it with the data from the `DataModel` object. It then calls the `generateReport(listWDReport, name)` method to create the pdf report, with the list of `ReportModel `objects and the name of the report being passed as parameters.
+
+
+#### deleteExpense 
+
+This method is used to generate a pdf report of an expense and delete it. It takes in two parameters, the `DataModel` object which contains the expense data and the `str` which is a string that is used to name the report. The method creates a list of `ReportModel` objects and populates it with the data from the `DataModel` object. It then calls the `generateReport(listExpReport, name)` method to create the pdf report, with the list of `ReportModel` objects and the name of the report being passed as parameters.
+
+#### deleteRevenue
+
+This method is used to generate a pdf report of a revenue and delete it. It takes in two parameters, the `DataModel` object which contains the revenue data and the `str` which is a string that is used to name the report. The method creates a list of `ReportModel` objects and populates it with the data from the `DataModel` object. It then calls the `generateReport(listReport, name)` method to create the pdf report, with the list of `ReportModel` objects and the name of the report being passed as parameters.
+
+`generateReport(listReport, name)` is method which actually generate pdf report it is defined in `BaseFragmentMain`
