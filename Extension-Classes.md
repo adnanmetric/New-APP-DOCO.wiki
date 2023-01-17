@@ -182,3 +182,23 @@ This method is used to generate a pdf report of an expense and delete it. It tak
 This method is used to generate a pdf report of a revenue and delete it. It takes in two parameters, the `DataModel` object which contains the revenue data and the `str` which is a string that is used to name the report. The method creates a list of `ReportModel` objects and populates it with the data from the `DataModel` object. It then calls the `generateReport(listReport, name)` method to create the pdf report, with the list of `ReportModel` objects and the name of the report being passed as parameters.
 
 `generateReport(listReport, name)` is method which actually generate pdf report it is defined in `BaseFragmentMain`
+
+## AddExpenseExtension 
+
+It is an extension class for `AddExpenseFragment` it handle different functionalities like initialization of click listeners and radio buttons also validate the input fields 
+
+#### initilizeRadioButtons
+
+It initializes the radio buttons and adds listeners to them. It is used to handle the behavior when the user selects the radio button for "Yes" or "No" in the expense form.
+The function first sets a listener for the "Yes" radio button, which, when selected, enables the user to enter a partial payment amount and displays the "From where was the amount paid" field. It also calculates the balance based on the total expense and the amount paid, and updates the UI accordingly.
+
+The function also sets a listener for the "No" radio button, which, when selected, hides the "From where was the amount paid" field, clears any entered text, and updates the UI accordingly.
+
+The function also removed the `TextWatchers` when the "No" button is selected, and handle the case when the expense is fully paid or partially paid.
+
+#### setupDropDowns
+
+This method is used to set up the dropdown menus in the `AddExpenseFragment`. It sets up the dropdown for the expense type using the `expenseTypeEdit`, `EditText`. When the user clicks on the `EditText`, it calls the `setOnClickListener` method which will show a list picker dialog with the options for expense types. The options are read from the `expense_type` array resource and are displayed in the dialog along with their icons. The user can select an option from the list and the selected option will be set as the text of the `expenseTypeEdit`, `EditText`. The `sectorNameInput` `ImageView` is used to indicate that the `EditText` is a dropdown by setting an end icon.
+
+
+#### 
