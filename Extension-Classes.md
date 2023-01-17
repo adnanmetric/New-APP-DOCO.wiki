@@ -124,3 +124,25 @@ his function sets the error message on the `TextInputLayout` only if the text in
 `constraintsBuilder` is a variable that creates the calendar constraints for the `MaterialDatePicker` and it sets the constraints to only allow dates going backwards from the current date.
 
 This code is a part of an Android application, which you mentioned as "Metric" an accounting app. These functions might be used to add functionality to the views in the app, specifically for managing and viewing expenses, incomes, withdraws and deposits.
+
+
+## ReportsExtension
+
+It is used to generate a PDF report for "Metric" app.
+
+#### busnessName
+
+`usnessName` which takes the business name of the user, replaces spaces with underscores, and converts it to uppercase. If the user's business name is not found, it defaults to "Metric_app_null".
+
+#### pdfForGrowing
+
+The `pdfForGrowing` function extends `AddRevenueFragment` it starts by accessing the `revenueViewModel` object and applies the following logic:
+
+* It creates a string variable `dateTimeStr` which stores the date of the income in string format.
+* A variable `businessReportId` which is a combination of the business name and the string "IN_" and the date of the income.
+* It then clears the `listReport` list and adds several `ReportModel` objects containing information about the income report such as the type of report, the income ID, the business report ID, the date of the income, the number of orders received, the number of repeat customers, the income from the orders, and various expense related information such as direct expense, material charges, transport/delivery charges, commission charges, and other charges.
+* It includes information about whether the amount has been paid, the time it was created, and what the income was for.
+* It also takes an image file if provided and generates a report with the given name and image. <br/>
+
+This function generates a PDF report for revenue in the "Metric" app, which includes various information about the income report and expense related information. The function is called on `AddRevenueFragment` class and it takes the help of `revenueViewModel` and `incomeDataModel` to get the data and also it takes image as a parameter which is optional.
+
