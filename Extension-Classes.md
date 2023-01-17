@@ -201,4 +201,78 @@ The function also removed the `TextWatchers` when the "No" button is selected, a
 This method is used to set up the dropdown menus in the `AddExpenseFragment`. It sets up the dropdown for the expense type using the `expenseTypeEdit`, `EditText`. When the user clicks on the `EditText`, it calls the `setOnClickListener` method which will show a list picker dialog with the options for expense types. The options are read from the `expense_type` array resource and are displayed in the dialog along with their icons. The user can select an option from the list and the selected option will be set as the text of the `expenseTypeEdit`, `EditText`. The `sectorNameInput` `ImageView` is used to indicate that the `EditText` is a dropdown by setting an end icon.
 
 
-#### 
+#### showListPicker
+
+It is helper function to open `BottomSheet` which contains a list of options to be selected from it takes many parameters: 
+
+* `activity: Activity`: The activity calling this function. It is used to inflate the layout and create the dialog.
+* `title: String`: The title to be displayed on the top of the dialog.
+* `iconsIds: IntArray`: An array of icons that correspond to the options in the list. The icons will be displayed next to the options.
+* `modelList: List<String>`: The list of options to be displayed in the dialog.
+* `showSearch: Boolean`: A flag that indicates whether a search bar should be displayed at the top of the dialog.
+* `onDialogItemClickListener`: A callback function that will be called when an option is selected. The selected option and the dialog will be passed as arguments to the callback function.<br/>
+
+It sets up a bottom sheet dialog and inflates the layout, sets the title and options list, and sets up the icons and search bar if needed. It also sets up a listener for when an option is selected, it will call the callback function passed as an argument to the function and passing the selected item and the dialog as arguments.
+
+#### initClickListeners
+
+This function sets up click listeners for various UI elements in the `AddExpenseFragment`.
+
+* `revenuesScanInvoice`: button, when clicked, will open a file selection dialog for the user to select an image file. It also sends a `Mixpanel` event "ExpenseSubmissionByInnerScreenScan"
+* `btnScanReceipt`: button, when clicked, will open a file selection dialog for the user to select an image file. It also sends a `Mixpanel` event "ExpenseSubmissionByScan"
+* `btnAddManually`: button, when clicked, will hide the `mainLayoutSelection` view and show the `mainLayoutAddDetails` view. It also sends a `Mixpanel` event "ExpenseSubmissionManually"
+* `btnPickImage`: button, when clicked, will open a file selection dialog for the user to select an image file. It also sends a `Mixpanel` event "ExpenseSubmissionByDocument"
+* `expenseDateButton`:  button, when clicked, will open a date picker dialog for the user to select a date. The selected date will be displayed on the button and stored in the `expenseViewModel`.
+* `textLearnMore`: text view, when clicked, will open a video dialog with the video of "Adding Expense"
+* `textLearnMoreExpOcr`: text view, when clicked, will open a video dialog with the video of "Adding Expense Ocr"
+* `submitBtn`: button, when clicked, will validate the expense data and if the data is valid, an expense will be added or updated and `Mixpanel`, `AppFlyer` and `Facebook` events will be sent. It also sends a `Mixpanel` event "SubmitExpense" and starts a `Mixpanel` timer "SubmitExpenseTime"<br/>
+
+This function is used to manage the various click events for the UI elements in the `AddExpenseFragment` of the app. Each button has its specific functionality when clicked, whether it's to open a dialog, navigate to a different screen, or submit data to the server. Also it has the functionality to show video dialogs and send the events to analytics tools.
+
+#### showFileSelectionDialog
+
+This function is a member of the `AddExpenseFragment` class. It is used to show a dialog that allows the user to select between taking a picture using the camera or selecting an image from the device's gallery.
+
+First, it initializes a `SelectOptionsBottomSheet` dialog with a callback function. The callback function is called when the user selects one of the options in the dialog.
+
+Then it checks the permission of camera and storage to access the device's camera and gallery. It uses the `PermissionsHandler` class to handle the permission request and callbacks.
+
+The dialog is then shown to the user. When the user selects one of the options, the callback function is called with the option selected by the user. Depending on the option selected, either the device's camera or gallery is opened for the user to take a picture or select an image.
+
+
+#### showPaymentEdit
+
+This function takes in two parameters: `paymentHistory` of type `PaymentHistory` and `position` of type `Int`. It creates a `PartialPaymentsEditDialogue` object and shows it as a dialog box on the screen. <br/> 
+The `PartialPaymentsEditDialogue` is a custom dialog box used to edit a specific payment in the `PaymentHistory` list. <br/>
+The `PartialPaymentsEditDialogue `takes in four parameters: 
+* `activity` which is used to inflate the dialog box. 
+* `getRemainingBalance` is the remaining balance of the expense after the payment made. 
+* `allFounders` is a list of all founders in the app.
+* `paymentHistory` is a payment need to be edited. <br/>
+
+`PartialPaymentsEditDialogue's` callback function that is called when the user submits the edited payment. The callback updates the `dialoguePayments` and updates the text of the `particalPayment.editText`. It also calls the function updateNode which update the values in `PartialPaymentAdapter`.
+
+#### addExpense 
+
+This function is used to add an expense. It extends the `AddExpenseFragment`.
+
+It first checks if the user's plan is of type 'Free' and if it is, it automatically sets the radio buttons 'rbYes' and 'rbCompanyAccount' to checked and sets the partial payment to 0.
+
+It then retrieves the expense data model from the `expenseViewModel` and retrieves the founder key for the founder name entered in the `etFounderName`, `EditText`.
+
+If the partial payment entered in the `particalPayment`, `EditText` is greater than 0, it adds a new `PaymentHistory` object to the expense data model's 'paymentHistory' list with the current date, the value of the partial payment, the founder key, and a 'whoPaid' value depending on whether the 'rbCompanyAccount' or 'rbFounderAccount' radio button is checked.
+
+It then sends `MixPanel` events with the expense amount, and adds the expense data to `FireStore`. It also calls the function `pdfForGrowing()` after the data has been added.
+ 
+#### getData
+
+This function retrieves data passed in through a bundle from a previous fragment and sets the data in the corresponding fields in the current fragment. If the data passed in is for editing an existing expense, it will set the visibility of certain views and make certain fields non-editable.
+
+#### setData
+
+This method sets the data in the corresponding fields using the data passed in through the `dataModel` parameter.
+
+
+#### setupDropDownsFounder
+
+This method sets up the functionality for the founder name `dropdown`, including the ability to add a new founder and select a founder from a list of existing founders.
