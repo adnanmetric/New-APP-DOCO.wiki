@@ -276,3 +276,40 @@ This method sets the data in the corresponding fields using the data passed in t
 #### setupDropDownsFounder
 
 This method sets up the functionality for the founder name `dropdown`, including the ability to add a new founder and select a founder from a list of existing founders.
+
+
+## IncomeExtension
+
+The IncomeExtension class is an extension of the AddIncomeFragment. It is responsible for handling the user interactions and logic related to adding an expense in the Metric app.
+
+#### initilizeRadioButtons
+
+This function initializes the radio buttons in the `AddRevenueFragment` of the app. It sets up the listeners for when the "yes" radio button is checked and the "no" radio button is checked. When the "yes" radio button is checked, it shows additional fields such as the "from where amount paid" section and a "partial payment" field. It also sets a text watcher for the revenue amount and partial payment fields to update the remaining balance accordingly. When the "no" radio button is checked, it hides these additional fields and sets the revenue model's `isAmountPaid` status to "not paid." It also sets up the payment history and total received amount fields.
+
+#### initClicks
+
+This method in the `AddRevenueFragment` class is used to initialize various click listeners for elements within the fragment's layout.
+
+* `productInputLayout.setEndIconOnClickListener`: This click listener sets an end icon on the product input layout, which when clicked will clear the text of the product name and call the `removeProduct()` method.
+* `btnAddManually`: This click listener is for the "Add Manually" button, when clicked it will hide the `mainLayoutSelection` layout and make the `mainLayoutAddDetails` layout visible. It also sends a `MixPanel` event "IncomeSubmissionManually" and sets the `revenueViewModel.incomeDataModel.selectionType` to `Constants.MANUAL`.
+* `textLearnMore.setOnClickListener` : This click listener is for the "Learn More" text, when clicked, it opens a `VideoDialog` with the url `Constants.IncomeUrlManual`, title "Adding Income" and an empty description.
+* `textLearnMoreOcr`: Similar to the above click listener, this click listener is for the "Learn More" text, when clicked, it opens a `VideoDialog` with the url `Constants.IncomeUrlOcr`, title "Adding Income" and an empty description.
+* `revenueDateButton.setOnClickListener` : This click listener is for the "Revenue Date" button, when clicked it shows a Material Date Picker and sets the selected date to` revenueViewModel.incomeDataModel`.date and the text of the button to the selected date in "dd-mm-yyyy" format.
+* `btnScanReceipt`: This click listener is for the "Scan Receipt" button, when clicked it sends a `MixPanel` event "IncomeSubmissionByScan" and sets the `revenueViewModel.imageType` to `ImageType.OcrImg`. It also calls the `showFileSelectionDialog()` method to upload image either from camera or gallery.
+* `revenuesScanInvoice`: his click listener is for the "Scan Invoice" button, when clicked it checks if the user's plan is `Constants.PLAN_TYPE_Free` and if not, it sends a MixPanel event "IncomeSubmissionByInnerScreenScan" and sets the `revenueViewModel.imageType` to `ImageType.OcrImg`. It also calls the `showFileSelectionDialog()` method to upload image either from camera or gallery. If the user's plan is `Constants.PLAN_TYPE_Free` it will navigate to the Upgrade page.<br/>
+
+at the start of the method `setupDropDowns()` is called which sets up the dropdown menus in the layout.
+
+#### showFileSelectionDialog
+
+It is used to show a bottom sheet dialog for selecting options for picking an image (either from camera or gallery) in the `AddRevenueFragment`.
+
+It first creates an instance of `SelectOptionsBottomShee`t, which is a custom bottom sheet dialog that provides options for the user to select either the camera or the gallery.
+
+It request permission and check if permission is granted or not using `PermissionHandler` class.
+
+It then requests for permissions for reading media images and camera access. If the permissions are granted, it opens the camera or the image picker (depending on the user's selection) by calling the `openCamera` or` openImagePicker` method of `imagePickerHelper`.
+
+It also handle the case when permission is denied and user has selected "Don't ask again" option.
+
+It also hid the bottom sheet dialog on user's selection.
