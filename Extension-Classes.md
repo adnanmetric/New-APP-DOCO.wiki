@@ -47,7 +47,7 @@ This method creates a new intent with the current activity as the context and th
 
 #### openBrowser
 
-his method is used to open a website in the device's default browser. It takes in one parameter, a `url` of type `String`, which represents the URL of the website to be opened. The method creates a new intent with action set to `Intent.ACTION_VIEW` and the `url` passed in as the data. It then starts the activity using this intent, which opens the website in the device's default browser
+This method is used to open a website in the device's default browser. It takes in one parameter, a `url` of type `String`, which represents the URL of the website to be opened. The method creates a new intent with action set to `Intent.ACTION_VIEW` and the `url` passed in as the data. It then starts the activity using this intent, which opens the website in the device's default browser
 
 #### openWhatsApp
 
