@@ -343,6 +343,33 @@ When the user clicks on the `etFounderName` input layout, the text field is clic
 This method also sets up the functionality for adding a new founder. It uses the `addFounder` function from the `mainActivityViewModel` to add the new founder to the app and updates the list of available founders in the `FounderNamesDialogue` accordingly.
 
 
-#### 
+#### addIncome
+
+This method is to handle the logic of adding new income/revenue. It then retrieves the key of the founder from the inputted name and creates a new `PaymentHistory` object with the current date, the inputted partial payment amount, the founder's key, and the payment source (company or founder account). If the income has an invoice, it sends `MixPanel` events with the customer name.
+
+It also sends `MixPanel` events with the income amount. Finally, it calls the `addDataToFireStore()` function to add the income data to `Firestore`, with a callback function to run the `pdfForGrowing()` function.
 
 
+#### setData(revenueModel)
+
+This method is used to set data to the `AddRevenueFragment` UI elements. It takes in a single parameter `revenueModel` which is of type `RevenueModel`. Inside the method, the visibility of certain UI elements is set, text is set to various `editTexts`, and the payment history is displayed. It also checks the user's plan type and updates the UI accordingly. This method is used to update the UI with the data of a previously saved revenue, when the user wants to edit that revenue.
+
+#### setData(productModel)
+
+This method is used to set the data for a particular `ProductModel` object in the UI. The method takes in a single parameter product which is an object of the `ProductModel` class.
+There is an inline function `okClick` which is used to set the data in the product view.
+If `imageType` is `OCR`  then it ask user that they want to update values or not.
+It also called a method `setDataInProductView` to set the data in UI of product. 
+
+#### setDataInProductView
+
+This method is used to set the data in the product view, it takes in a `ProductModel` as an argument which contains details about the product.
+It also sets up listeners for the add, minus and edit icons to increase or decrease the values it opens the `ProductDialogue` dialog which allow the user to edit product details. 
+
+#### removeProduct
+
+This function is used to remove a product from the revenue view. 
+It set all values to default. 
+clear edit text text and set the item count to 1, also set `DirectExpenseModel` instance to empty.
+
+This function is typically called when a user wants to clear the product information from the revenue view.
