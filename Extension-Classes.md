@@ -313,3 +313,36 @@ It then requests for permissions for reading media images and camera access. If 
 It also handle the case when permission is denied and user has selected "Don't ask again" option.
 
 It also hid the bottom sheet dialog on user's selection.
+
+
+#### showPaymentEdit
+
+This method is used to display a custom dialog box `PartialPaymentsEditDialogue` that allows the user to edit payment information.
+
+The method accepts two parameters:
+
+* `paymentHistory`: an instance of the `PaymentHistory` class, which contains information about a specific payment such as the amount, date, and payment method. 
+* `position`: an integer representing the position of the payment in the list of payments.
+
+It first checks if the current activity is not null, then creates an instance of the `PartialPaymentsEditDialogue` class and passing the following parameters:
+
+* `activity`: a reference of current activity 
+* `getRemainingBalance()`: an integer representing the remaining balance of the revenue.
+* `allFounders`: list of all founders 
+* `paymentHistory`: the payment history of which you want to edit.
+
+and `PartialPaymentsEditDialogue` calls a lambda function on callback which is called after user saved the values and this callback calls a method `updateNode()` to update the values in `recyclerview`.
+
+
+#### setupDropDowns
+
+This method is used to set up the functionality of the "Founder Name" dropdown in the app.
+
+When the user clicks on the `etFounderName` input layout, the text field is clicked. A dialogue box called `FounderNamesDialogue` is shown. This dialogue box displays a list of all the founders available in the app, and allows the user to select a founder from the list or add a new one. When a founder is selected or added, the text field is updated with the selected founder's name.
+
+This method also sets up the functionality for adding a new founder. It uses the `addFounder` function from the `mainActivityViewModel` to add the new founder to the app and updates the list of available founders in the `FounderNamesDialogue` accordingly.
+
+
+#### 
+
+
