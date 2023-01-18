@@ -23,3 +23,4 @@ It uses the `FileProvider` class to generate a content URI for the file.
 The class is used in the Metric app to allow the user to select or take an image.
 
 
+## Permission 
